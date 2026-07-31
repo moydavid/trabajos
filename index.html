@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día de la Novia! ❤️</title>
+</head>
+<body>
+
+    <!-- Corazones Flotantes Animados -->
+    <div id="heartsContainer"></div>
+
+    <div>
+
+        <!-- Encabezado Principal -->
+        <header>
+            <div>
+                <div>👑</div>
+                <div>¡Mi Novia!</div>
+            </div>
+            <h1>¡Feliz Día de la Novia!</h1>
+            <p>Hoy y siempre celebro la suerte de tenerte en mi vida 💖</p>
+        </header>
+
+        <!-- Contador de Tiempo -->
+        <section>
+            <div>⏱️ El tiempo vuela desde que todo comenzó:</div>
+            <div>
+                <div>
+                    <span id="days">--</span>
+                    <span>Días</span>
+                </div>
+                <div>
+                    <span id="hours">--</span>
+                    <span>Horas</span>
+                </div>
+                <div>
+                    <span id="minutes">--</span>
+                    <span>Minutos</span>
+                </div>
+                <div>
+                    <span id="seconds">--</span>
+                    <span>Segundos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Razones por las que eres la mejor novia -->
+        <section>
+            <h2>Razones por las que eres la Increíble</h2>
+            <div>
+                <div><div>1</div><div>Tienes la sonrisa más bonita y contagiosa de todas.</div></div>
+                <div><div>2</div><div>Haces que hasta un día común se sienta inolvidable.</div></div>
+                <div><div>3</div><div>Tu forma de abrazarme me hace sentir seguro siempre.</div></div>
+                <div><div>4</div><div>Me escuchas y me apoyas en cada uno de mis sueños.</div></div>
+                <div><div>5</div><div>Amo nuestras risas tontas y complicidad única.</div></div>
+                <div><div>6</div><div>Por la paz y alegría que le das a mi corazón.</div></div>
+                <div><div>7</div><div>Por ser simplemente tú, maravillosa e irrepetible.</div></div>
+            </div>
+        </section>
+
+        <!-- Galería Polaroid con Emojis -->
+        <section>
+            <h2>Nuestra Galería Especial</h2>
+            <div>
+                
+                <!-- Cuadro 1 -->
+                <div>
+                    <div>☕</div>
+                    <div>Nuestra primera cita</div>
+                </div>
+
+                <!-- Cuadro 2 -->
+                <div>
+                    <div>🎬</div>
+                    <div>Tarde de películas</div>
+                </div>
+
+                <!-- Cuadro 3 -->
+                <div>
+                    <div>🚗</div>
+                    <div>Nuestros viajes</div>
+                </div>
+
+                <!-- Cuadro 4 -->
+                <div>
+                    <div>👩‍❤️‍👨</div>
+                    <div>Juntos siempre</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Carta Interactiva -->
+        <section>
+            <button id="openBtn">
+                <span>💌 Abrir Mi Mensaje para Ti</span>
+            </button>
+
+            <div id="letterModal" style="display: none;">
+                <div>Para el amor de mi vida,</div>
+                <div>
+                    Hoy en el Día de la Novia, solo quiero recordarte lo increíblemente afortunado que me siento de compartir mi vida contigo. 
+                    No hay un solo día en el que no me saque una sonrisa pensar en ti o recordar alguno de nuestros momentos juntos.
+                    <br><br>
+                    Gracias por tu paciencia, tu ternura y por llenar mis días de tanto color. Deseo seguir creando recuerdos a tu lado, superando cualquier reto y celebrando muchos días más.
+                    <br><br>
+                    ¡Feliz día, hermosa!
+                </div>
+                <div>Te amo infinitamente ❤️</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Corazones flotantes
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const icons = ['❤️', '💖', '🌸', '✨', '💕', '🌷'];
+            
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('div');
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Configuración de la Fecha de Inicio de la relación
+        // Puedes cambiar el año, mes (0=Enero, 1=Febrero, etc.) y día aquí:
+        const startDate = new Date(2023, 7, 1); // Ejemplo: 1 de Agosto de 2023
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Lógica de apertura/cierre de la carta
+        const openBtn = document.getElementById('openBtn');
+        const letterModal = document.getElementById('letterModal');
+
+        openBtn.addEventListener('click', () => {
+            if (letterModal.style.display === 'block') {
+                letterModal.style.display = 'none';
+                openBtn.innerHTML = '<span>💌 Abrir Mi Mensaje para Ti</span>';
+            } else {
+                letterModal.style.display = 'block';
+                openBtn.innerHTML = '<span>💖 Cerrar Carta</span>';
+            }
+        });
+    </script>
+</body>
+</html>
